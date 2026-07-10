@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback | TuneCraft</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/images/logo.png" alt="TuneCraft Logo" class="logo-img">
+                <span class="logo-text">TuneCraft</span>
+            </div>
+            
+            <nav class="tabs">
+                <a href="index.html" class="tab">Home</a>
+                <a href="about.html" class="tab">About Us</a>
+                <a href="contact.html" class="tab">Contact</a>
+                
+                <div class="dropdown">
+                    <button class="tab dropbtn">Tools ▾</button>
+                    <div class="dropdown-content">
+                        <a href="tuner.html">🎛️ Instrument Tuner</a>
+                        <a href="chords.html">🎸 Chords Library</a>
+                        <a href="metronome.html">⏱️ Metronome</a>
+                        <a href="virtual-instrument.html">🎹 Virtual Instrument</a>
+                    </div>
+                </div>
+
+                <a href="feedback.html" class="tab active">Feedback</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="about-hero">
+            <h1>Your <span class="highlight">Feedback</span> Matters</h1>
+            <p>Help us improve TuneCraft by sharing your experience, reporting bugs, or suggesting new tools.</p>
+        </section>
+
+        <section class="feedback-container">
+            <form id="feedbackForm" class="contact-form">
+                
+                <div class="form-group" style="text-align: center; margin-bottom: 20px;">
+                    <label style="font-size: 1.2rem; margin-bottom: 15px;">Rate Your Experience</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-value="1">★</span>
+                        <span class="star" data-value="2">★</span>
+                        <span class="star" data-value="3">★</span>
+                        <span class="star" data-value="4">★</span>
+                        <span class="star" data-value="5">★</span>
+                    </div>
+                    <p id="ratingText" style="color: var(--text-muted); margin-top: 10px; font-size: 0.9rem;">Select a star rating</p>
+                    <input type="hidden" id="ratingValue" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedbackType">Feedback Type</label>
+                    <select id="feedbackType" required class="custom-select">
+                        <option value="" disabled selected>Select an option...</option>
+                        <option value="general">General Review</option>
+                        <option value="bug">Report a Bug</option>
+                        <option value="feature">Suggest a New Tool/Feature</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="feedbackMessage">Your Feedback</label>
+                    <textarea id="feedbackMessage" rows="5" placeholder="Tell us what you loved or what we can do better..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Feedback 🌟</button>
+            </form>
+        </section>
+    </main>
+
+<!--rate karana siin eke js-->
+    <script>
+        const stars = document.querySelectorAll('.star');
+        const ratingValue = document.getElementById('ratingValue');
+        const ratingText = document.getElementById('ratingText');
+        const texts = ["Poor 😞", "Fair 😐", "Good 🙂", "Very Good 😃", "Excellent 🤩!"];
+
+        stars.forEach((star, index) => {
+            star.addEventListener('click', () => {
+
+                ratingValue.value = index + 1;
+                ratingText.textContent = texts[index];
+                
+                stars.forEach((s, i) => {
+                    if(i <= index) {
+                        s.classList.add('selected');
+                    } else {
+                        s.classList.remove('selected');
+                    }
+                });
+            });
+        });
+
+        document.getElementById('feedbackForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            if(!ratingValue.value) {
+                alert("Please select a star rating before submitting!");
+                return;
+            }
+
+            const btn = document.querySelector('.submit-btn');
+            btn.innerHTML = "Submitting...";
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                alert("Thank you! Your feedback has been received. We appreciate your support.");
+                
+                // Reset form and stars
+                document.getElementById('feedbackForm').reset();
+                stars.forEach(s => s.classList.remove('selected'));
+                ratingText.textContent = "Select a star rating";
+                ratingValue.value = "";
+                
+                btn.innerHTML = "Submit Feedback 🌟";
+                btn.style.opacity = "1";
+            }, 800);
+        });
+    </script>
+
+    <!--Footer-->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>TuneCraft</h3>
+                <p>Your ultimate interactive music studio. Practice, learn, and create music directly from your web browser.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="tuner.html">Instrument Tuner</a></li>
+                    <li><a href="chords.html">Chords Library</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul class="footer-links">
+                    <li>Email: ict24091@std.uwu.ac.lk</li>
+                    <li>Phone: +94 76 268 0137</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> TuneCraft. All rights reserved. | Designed by Sithum Bandara</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+    
+</body>
+</html>

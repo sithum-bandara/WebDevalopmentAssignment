@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Instrument | TuneCraft</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/images/logo.png" alt="TuneCraft Logo" class="logo-img">
+                <span class="logo-text">TuneCraft</span>
+            </div>
+            <nav class="tabs">
+                <a href="index.html" class="tab">Home</a>
+                <a href="about.html" class="tab">About Us</a>
+                <a href="contact.html" class="tab">Contact</a>
+                <div class="dropdown">
+                    <button class="tab dropbtn active">Tools ▾</button>
+                    <div class="dropdown-content">
+                        <a href="tuner.html">🎛️ Instrument Tuner</a>
+                        <a href="chords.html">🎸 Chords Library</a>
+                        <a href="metronome.html">⏱️ Metronome</a>
+                        <a href="virtual-instrument.html" style="color: var(--accent);">🎹 Virtual Instrument</a>
+                    </div>
+                </div>
+                <a href="feedback.html" class="tab">Feedback</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="keyboard-wrapper">
+            <div class="keyboard-header">
+                <h2>Virtual Keyboard</h2>
+                <p>Play with your mouse or computer keyboard (A-L keys for middle octave)</p>
+                
+                <div class="tone-controls">
+                    <label for="toneSelect">Select Tone: </label>
+                    <select id="toneSelect" class="custom-select">
+                        <option value="synth">Synth (Default)</option>
+                        <option value="piano" selected>Acoustic Piano</option>
+                        <option value="strings">Orchestral Strings</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="piano-scroll-container">
+                <div class="piano-keyboard" id="pianoKeyboard"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/virtual-instrument.js"></script>
+
+    <!--Footer-->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <h3>TuneCraft</h3>
+                <p>Your ultimate interactive music studio. Practice, learn, and create music directly from your web browser.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="tuner.html">Instrument Tuner</a></li>
+                    <li><a href="chords.html">Chords Library</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul class="footer-links">
+                    <li>Email: ict24091@std.uwu.ac.lk</li>
+                    <li>Phone: +94 76 268 0137</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> TuneCraft. All rights reserved. | Designed by Sithum Bandara</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+    
+</body>
+</html>

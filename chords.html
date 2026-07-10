@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chords Library | TuneCraft</title>
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/images/logo.png" alt="TuneCraft Logo" class="logo-img">
+                <span class="logo-text">TuneCraft</span>
+            </div>
+            <nav class="tabs">
+                <a href="index.html" class="tab">Home</a>
+                <a href="about.html" class="tab">About Us</a>
+                <a href="contact.html" class="tab">Contact</a>
+                <div class="dropdown">
+                    <button class="tab dropbtn active">Tools ▾</button>
+                    <div class="dropdown-content">
+                        <a href="tuner.html">🎛️ Instrument Tuner</a>
+                        <a href="chords.html" style="color: var(--accent);">🎸 Chords Library</a>
+                        <a href="metronome.html">⏱️ Metronome</a>
+                        <a href="virtual-instrument.html">🎹 Virtual Instrument</a>
+                    </div>
+                </div>
+                <a href="feedback.html" class="tab">Feedback</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="chords-library-wrapper">
+            <h2>Chords Library</h2>
+            <p>Select your instrument, key, and chord type to see the diagram.</p>
+
+            <div class="chord-controls">
+                <div class="control-group">
+                    <label>Instrument</label>
+                    <select id="instSelect" class="custom-select">
+                        <option value="guitar">🎸 Guitar</option>
+                        <option value="ukulele">🎶 Ukulele</option>
+                        <option value="keyboard">🎹 Keyboard</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label>Key</label>
+                    <select id="keySelect" class="custom-select">
+                        <option value="C">C</option>
+                        <option value="C#">C# / Db</option>
+                        <option value="D">D</option>
+                        <option value="D#">D# / Eb</option>
+                        <option value="E">E</option>
+                        <option value="F">F</option>
+                        <option value="F#">F# / Gb</option>
+                        <option value="G">G</option>
+                        <option value="G#">G# / Ab</option>
+                        <option value="A">A</option>
+                        <option value="A#">A# / Bb</option>
+                        <option value="B">B</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Chord Type</label>
+                    <select id="typeSelect" class="custom-select">
+                        <option value="Major">Major</option>
+                        <option value="Minor">Minor (m)</option>
+                        <option value="7th">Dominant 7th (7)</option>
+                        <option value="Sus4">Suspended 4 (sus4)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="chord-display-area">
+                <h1 id="chordNameTitle">C Major</h1>
+                
+                <div id="chordDiagramContainer"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/chords.js"></script>
+
+    <!--Footer-->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>TuneCraft</h3>
+                <p>Your ultimate interactive music studio. Practice, learn, and create music directly from your web browser.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="tuner.html">Instrument Tuner</a></li>
+                    <li><a href="chords.html">Chords Library</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul class="footer-links">
+                    <li>Email: ict24091@std.uwu.ac.lk</li>
+                    <li>Phone: +94 76 268 0137</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> TuneCraft. All rights reserved. | Designed by Sithum Bandara</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuneCraft | Interactive Music Studio</title>
+    
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="assets/images/logo.png" alt="TuneCraft Logo" class="logo-img">
+                <span class="logo-text">TuneCraft</span>
+            </div>
+            
+            <nav class="tabs">
+                <a href="index.html" class="tab active">Home</a>
+                <a href="about.html" class="tab">About Us</a>
+                <a href="contact.html" class="tab">Contact</a>
+                
+                <div class="dropdown">
+                    <button class="tab dropbtn">Tools ▾</button>
+                    <div class="dropdown-content">
+                        <a href="tuner.html">🎛️ Instrument Tuner</a>
+                        <a href="chords.html">🎸 Chords Library</a>
+                        <a href="metronome.html">⏱️ Metronome</a>
+                        <a href="virtual-instrument.html">🎹 Virtual Instrument</a>
+                    </div>
+                </div>
+
+                <a href="feedback.html" class="tab">Feedback</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero">
+            <h1>Welcome to Your <span class="highlight">Creative Hub</span></h1>
+            <p>Select a tool from below to start making, practicing, and analyzing music.</p>
+        </section>
+
+        <section class="tools-grid">
+            
+            <a href="tuner.html" class="tool-card card-1">
+                <div class="card-image-container">
+                    <img src="assets/images/tuner.png" alt="Tuner Icon" class="tool-icon">
+                </div>
+                <h3>1. Instrument Tuner</h3>
+                <p>Mic-based precision tuning.</p>
+            </a>
+
+            <a href="chords.html" class="tool-card card-2">
+                <div class="card-image-container">
+                    <img src="assets/images/chords.png" alt="Chords Icon" class="tool-icon">
+                </div>
+                <h3>2. Chords Library</h3>
+                <p>Interactive instrument fretboards.</p>
+            </a>
+
+            <a href="metronome.html" class="tool-card card-3">
+                <div class="card-image-container">
+                    <img src="assets/images/metronome.png" alt="Metronome Icon" class="tool-icon">
+                </div>
+                <h3>3. Metronome</h3>
+                <p>Keep your timing and beats perfect.</p>
+            </a>
+
+            <a href="virtual-instrument.html" class="tool-card card-4">
+                <div class="card-image-container">
+                    <img src="assets/images/keyboard.png" alt="Keys Icon" class="tool-icon">
+                </div>
+                <h3>4. Virtual Instrument</h3>
+                <p>Play synths from your PC keyboard.</p>
+            </a>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <div class="footer-section">
+                <h3>TuneCraft</h3>
+                <p>Your ultimate interactive music studio. Practice, learn, and create music directly from your web browser.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="tuner.html">Instrument Tuner</a></li>
+                    <li><a href="chords.html">Chords Library</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <ul class="footer-links">
+                    <li>Email: ict24091@std.uwu.ac.lk</li>
+                    <li>Phone: +94 76 268 0137</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear"></span> TuneCraft. All rights reserved. | Designed by Sithum Bandara</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
